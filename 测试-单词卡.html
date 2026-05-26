@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>假词闪卡 - 两页纯假词（短词+长词）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            background: #eef2e6;
+            margin: 0;
+            padding: 20px;
+        }
+        /* 打印优化 */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .page {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0.8cm;
+                margin: 0;
+                page-break-after: always;
+                break-inside: avoid;
+            }
+            .flashcard {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+            }
+        }
+        .page {
+            max-width: 1100px;
+            margin: 0 auto 30px auto;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            padding: 25px 30px;
+            page-break-after: always;
+        }
+        h2 {
+            text-align: center;
+            font-size: 20px;
+            color: #3a5e3a;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: normal;
+            border-bottom: 1px solid #ddd;
+            display: inline-block;
+            width: 100%;
+        }
+        /* 网格布局：第一页固定每行4个 */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px 12px;
+        }
+        /* 第二页混合布局：先用grid-4再用grid-5，但无法连续，所以统一用flex? 最好用CSS多列？简单用flex wrap */
+        .flex-grid {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -8px;
+        }
+        .flex-grid .flashcard {
+            flex: 0 0 calc(25% - 16px); /* 默认4列 */
+            margin: 8px;
+        }
+        /* 在后半部分通过添加类改为5列，但无法动态分界，所以直接在HTML里分两个div */
+        .row-5 .flashcard {
+            flex: 0 0 calc(20% - 16px); /* 5列 */
+        }
+        .flashcard {
+            background: #fffef7;
+            border: 2px solid #b5c9a3;
+            border-radius: 18px;
+            padding: 18px 6px;
+            text-align: center;
+            transition: 0.1s;
+            break-inside: avoid;
+        }
+        .flashcard-word {
+            font-size: 26px;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+        .flashcard-pron {
+            font-size: 13px;
+            color: #5f6c5b;
+            margin-top: 8px;
+            font-family: 'Lucida Sans', monospace;
+        }
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 20px;
+        }
+        @media (max-width: 700px) {
+            .flex-grid .flashcard {
+                flex: 0 0 calc(50% - 16px);
+            }
+            .row-5 .flashcard {
+                flex: 0 0 calc(50% - 16px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 第一页：短假词（CVC/CCVC，2-4字母） 48个，每行4个 -->
+    <div class="page">
+        <h2>📇 短假词闪卡（解码/听写测试）</h2>
+        <div class="grid-4" id="shortWordsGrid"></div>
+        <div class="footer">纯假词，无真实意义 | 打印后裁剪使用</div>
+    </div>
+
+    <!-- 第二页：长单词（4-8字母，多音节），前部分每行4个，后部分每行5个 -->
+    <div class="page">
+        <h2>📇 长单词假词闪卡（进阶测试）</h2>
+        <div class="flex-grid" id="longWordsFirstPart"></div>
+        <div class="flex-grid row-5" id="longWordsSecondPart" style="margin-top: 10px;"></div>
+        <div class="footer">含多音节假词，测试拼读和解码能力</div>
+    </div>
+
+    <script>
+        // ---------- 短假词列表（48个，纯假词，无意义）----------
+        const shortWords = [
+            { word: "fep", pron: "/fep/" }, { word: "zog", pron: "/zɒg/" },
+            { word: "blip", pron: "/blɪp/" }, { word: "crun", pron: "/krʌn/" },
+            { word: "stod", pron: "/stɒd/" }, { word: "glam", pron: "/glæm/" },
+            { word: "frut", pron: "/frʌt/" }, { word: "bip", pron: "/bɪp/" },
+            { word: "gim", pron: "/gɪm/" }, { word: "flut", pron: "/flʌt/" },
+            { word: "trep", pron: "/trɛp/" }, { word: "craz", pron: "/kræz/" },
+            { word: "swob", pron: "/swɒb/" }, { word: "blund", pron: "/blʌnd/" },
+            { word: "frin", pron: "/frɪn/" }, { word: "clab", pron: "/klæb/" },
+            { word: "plim", pron: "/plɪm/" }, { word: "gron", pron: "/grɒn/" },
+            { word: "snig", pron: "/snɪg/" }, { word: "thred", pron: "/θred/" },
+            { word: "flimp", pron: "/flɪmp/" }, { word: "crask", pron: "/kræsk/" },
+            { word: "blonst", pron: "/blɒnst/" }, { word: "sprent", pron: "/sprent/" },
+            { word: "zell", pron: "/zel/" }, { word: "quim", pron: "/kwɪm/" },
+            { word: "vog", pron: "/vɒg/" }, { word: "splick", pron: "/splɪk/" },
+            { word: "dwim", pron: "/dwɪm/" }, { word: "glutch", pron: "/glʌtʃ/" },
+            { word: "pruzz", pron: "/prʌz/" }, { word: "skell", pron: "/skel/" },
+            { word: "trimp", pron: "/trɪmp/" }, { word: "ploam", pron: "/pləʊm/" },
+            { word: "glimmer", pron: "/ˈglɪm.ər/" },  // 虽然稍长，但仍在短词页作为5字母词过渡
+            { word: "friz", pron: "/frɪz/" }, { word: "clomp", pron: "/klɒmp/" },
+            { word: "breek", pron: "/briːk/" }, { word: "spang", pron: "/spæŋ/" },
+            { word: "whump", pron: "/wʌmp/" }, { word: "zorch", pron: "/zɔːtʃ/" },
+            { word: "flump", pron: "/flʌmp/" }, { word: "grilk", pron: "/grɪlk/" },
+            { word: "splodge", pron: "/splɒdʒ/" }, { word: "plink", pron: "/plɪŋk/" },
+            { word: "trask", pron: "/træsk/" }, { word: "bliff", pron: "/blɪf/" },
+            { word: "clunk", pron: "/klʌŋk/" }, { word: "drim", pron: "/drɪm/" }
+        ];
+
+        // 长单词列表（4-8个字母，多音节，纯假词）共48个
+        const longWords = [
+            { word: "blipster", pron: "/ˈblɪp.stər/" }, { word: "crunable", pron: "/ˈkrʌn.ə.bəl/" },
+            { word: "flimflam", pron: "/ˈflɪm.flæm/" }, { word: "gazinta", pron: "/gəˈzɪn.tə/" },
+            { word: "plender", pron: "/ˈplɛn.dər/" }, { word: "shumph", pron: "/ʃʌmf/" },
+            { word: "grimbel", pron: "/ˈgrɪm.bəl/" }, { word: "flidgit", pron: "/ˈflɪdʒ.ɪt/" },
+            { word: "pimbly", pron: "/ˈpɪm.bli/" }, { word: "crampo", pron: "/ˈkræm.pəʊ/" },
+            { word: "snorple", pron: "/ˈsnɔː.pəl/" }, { word: "zaffly", pron: "/ˈzæf.li/" },
+            { word: "quirkle", pron: "/ˈkwɜː.kəl/" }, { word: "vimpish", pron: "/ˈvɪm.pɪʃ/" },
+            { word: "glupter", pron: "/ˈglʌp.tər/" }, { word: "sprendle", pron: "/ˈspren.dəl/" },
+            { word: "clomper", pron: "/ˈklɒm.pər/" }, { word: "drump", pron: "/drʌmp/" },
+            { word: "skellix", pron: "/ˈskɛl.ɪks/" }, { word: "fwomble", pron: "/ˈfwɒm.bəl/" },
+            { word: "zyggit", pron: "/ˈzɪg.ɪt/" }, { word: "thwunk", pron: "/θwʌŋk/" },
+            { word: "blarf", pron: "/blɑːf/" }, { word: "crinket", pron: "/ˈkrɪŋ.kɪt/" },
+            { word: "flombastic", pron: "/flɒmˈbæs.tɪk/" }, { word: "sprindly", pron: "/ˈsprɪnd.li/" },
+            { word: "clumpert", pron: "/ˈklʌm.pət/" }, { word: "glimmox", pron: "/ˈglɪm.ɒks/" },
+            { word: "frobbish", pron: "/ˈfrɒb.ɪʃ/" }, { word: "trampley", pron: "/ˈtræm.pli/" },
+            { word: "whizzle", pron: "/ˈwɪz.əl/" }, { word: "vromp", pron: "/vrɒmp/" },
+            { word: "zumbler", pron: "/ˈzʌm.blər/" }, { word: "quasplet", pron: "/ˈkwæs.plət/" },
+            { word: "snozzle", pron: "/ˈsnɒz.əl/" }, { word: "gruffle", pron: "/ˈgrʌf.əl/" },
+            { word: "plinkster", pron: "/ˈplɪŋk.stər/" }, { word: "druff", pron: "/drʌf/" },
+            { word: "skwiff", pron: "/skwɪf/" }, { word: "clonker", pron: "/ˈklɒŋ.kər/" },
+            { word: "flumpet", pron: "/ˈflʌm.pɪt/" }, { word: "grumblish", pron: "/ˈgrʌm.blɪʃ/" },
+            { word: "thwimple", pron: "/ˈθwɪm.pəl/" }, { word: "zorkle", pron: "/ˈzɔː.kəl/" },
+            { word: "vimp", pron: "/vɪmp/" }, { word: "blix", pron: "/blɪks/" },
+            { word: "quonk", pron: "/kwɒŋk/" }, { word: "splurge", pron: "/splɜːdʒ/" }
+        ];
+
+        // 填充第一页（短词）
+        const shortGrid = document.getElementById('shortWordsGrid');
+        shortWords.slice(0, 48).forEach(w => {
+            const card = document.createElement('div');
+            card.className = 'flashcard';
+            card.innerHTML = `<div class="flashcard-word">${w.word}</div><div class="flashcard-pron">${w.pron}</div>`;
+            shortGrid.appendChild(card);
+        });
+        // 如果不足48就再补几个（已经48）
+        while(shortGrid.children.length < 48) {
+            const card = document.createElement('div');
+            card.className = 'flashcard';
+            card.innerHTML = `<div class="flashcard-word">fop</div><div class="flashcard-pron">/fɒp/</div>`;
+            shortGrid.appendChild(card);
+        }
+
+        // 第二页：前24个用4列，后24个用5列（为了视觉变化）
+        const firstPart = longWords.slice(0, 24);
+        const secondPart = longWords.slice(24, 48);
+        const firstContainer = document.getElementById('longWordsFirstPart');
+        const secondContainer = document.getElementById('longWordsSecondPart');
+
+        firstPart.forEach(w => {
+            const card = document.createElement('div');
+            card.className = 'flashcard';
+            card.innerHTML = `<div class="flashcard-word">${w.word}</div><div class="flashcard-pron">${w.pron}</div>`;
+            firstContainer.appendChild(card);
+        });
+        secondPart.forEach(w => {
+            const card = document.createElement('div');
+            card.className = 'flashcard';
+            card.innerHTML = `<div class="flashcard-word">${w.word}</div><div class="flashcard-pron">${w.pron}</div>`;
+            secondContainer.appendChild(card);
+        });
+    </script>
+</body>
+</html>

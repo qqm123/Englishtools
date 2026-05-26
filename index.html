@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语自学力工具箱</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #f0f5ec;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #1e2f2c;
+            padding: 20px 10px;
+        }
+        /* 核心修改在这里：把 700px 改成了 850px，页面更宽了 */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        /* 顶部导航栏 */
+        .navbar {
+            background: #2E5E4E;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: nowrap; /* 强制不换行 */
+            overflow-x: auto; /* 允许横向滚动（万一屏幕太小） */
+            scrollbar-width: none; /* 隐藏滚动条 */
+        }
+        .navbar::-webkit-scrollbar { display: none; }
+
+        /* 导航按钮：稍微调窄了一点，防止拥挤 */
+        .nav-btn {
+            background: #8bb56a;
+            border: none;
+            padding: 8px 14px; /* 这里从 16px 改成了 14px，更紧凑 */
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap; /* 文字不换行 */
+            text-decoration: none; /* 去掉下划线 */
+            display: inline-block;
+        }
+        .nav-btn:hover { background: #a5d08a; }
+
+        /* 页面内容区 */
+        .content-area {
+            padding: 20px;
+            background: #F3F7ED; /* 内容区的背景色 */
+        }
+        .header {
+            text-align: center;
+            padding: 25px;
+            background: #E8F0E3;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+        h1 { font-size: 26px; color: #2c5e2e; margin-bottom: 8px; }
+        .sub { font-size: 14px; color: #5e6e58; }
+        .tagline {
+            background: #fef5e0;
+            padding: 6px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 13px;
+            color: #a56c1f;
+            margin-top: 12px;
+        }
+
+        /* 工具卡片网格 */
+        .tools-grid { display: flex; flex-direction: column; gap: 16px; }
+        .tool-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e2e9db;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .tool-info h3 { font-size: 18px; color: #2c5e2e; margin-bottom: 6px; }
+        .tool-info p { font-size: 13px; color: #6f7e68; line-height: 1.4; }
+        .tool-link {
+            background: #eef2e6;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2a4329;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .tool-link:hover { background: #d4e0ca; }
+
+        /* 底部提示 */
+        .footer-note {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 12px;
+            color: #7e8e6c;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        /* 手机适配 */
+        @media (max-width: 600px) {
+            .container { border-radius: 0; max-width: 100%; }
+            .tool-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .tool-link { align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <div class="navbar">
+            <!-- 注意：href="#id" 表示点击后滚动到对应 id 的区域 -->
+            <a href="#diagnose" class="nav-btn">🔍 能力诊断</a>
+            <a href="#roadmap" class="nav-btn">🗺️ 单词路线</a>
+            <a href="#phonics" class="nav-btn">📖 拼读词表</a>
+            <a href="#ipa" class="nav-btn">🔊 音标卡</a>
+            <a href="#flashcards" class="nav-btn">🃏 假词闪卡</a>
+            <a href="#liaison-simple" class="nav-btn">🎧 连读</a>
+            <a href="#liaison-full" class="nav-btn">📚 高级连读</a>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content-area">
+
+            <div class="header">
+                <h1>📘 英语自学力工具箱</h1>
+                <div class="sub">先诊断，再对症练习 | 所有工具免费使用</div>
+                <div class="tagline">点击上方导航栏，平滑跳转到对应工具区域</div>
+            </div>
+
+            <div class="tools-grid">
+                <!-- 1. 能力诊断 -->
+                <div id="diagnose" class="tool-card">
+                    <div class="tool-info">
+                        <h3>🔍 能力诊断</h3>
+                        <p>5项核心能力快速筛查，测出短板（拼读/音素/语流/词块/表达）</p>
+                    </div>
+                    <a href="测试.html" class="tool-link" target="_blank">打开 →</a>
+                </div>
+
+                <!-- 2. 单词路线 -->
+                <div id="roadmap" class="tool-card">
+                    <div class="tool-info">
+                        <h3>🗺️ 单词路线</h3>
+                        <p>从CVC到音标，完整学习路径指南</p>
+                    </div>
+                    <a href="单词解码-四阶递进路线图.html" class="tool-link" target="_blank">打开 →</a>
+                </div>
+
+                <!-- 3. 拼读词表 -->
+                <div id="phonics" class="tool-card">
+                    <div class="tool-info">
+                        <h3>📖 拼读词表</h3>
+                        <p>CVC / CVCe 词表 + 20+词族列表，换字母游戏专用</p>
+                    </div>
+                    <a href="单词解码-词表.html" class="tool-link" target="_blank">打开 →</a>
+                </div>
+
+                <!-- 4. 音标卡 -->
+                <div id="ipa" class="tool-card">
+                    <div class="tool-info">
+                        <h3>🔊 音标卡</h3>
+                        <p>48个音标 + 例词 + 发音按钮，随时巩固</p>
+                    </div>
+                    <a href="单词解码-音标.html" class="tool-link" target="_blank">打开 →</a>
+                </div>
+
+                <!-- 5. 假词闪卡 -->
+                <div id="flashcards" class="tool-card">
+                    <div class="tool-info">
+                        <h3>🃏 假词闪卡</h3>
+                        <p>48个短词 + 48个长词（纯假词），可打印或屏幕点读</p>
+                    </div>
+                    <a href="测试-单词卡.html" class="tool-link" target="_blank">打开 →</a>
+                </div>
+
+                <!-- 6. 连读入门 -->
+                <div id="liaison-simple" class="tool-card">
+                    <div class="tool-info">
+                        <h3>🎧 连读</h3>
+                        <p>8条核心连读规则 + 25个常用例子，听力必练</p>
+                    </div>
+                    <a href="精简版连读规则速查表.html" class="tool-link" target="_blank">打开 →</a>
+                </div>
+
+                <!-- 7. 高级连读 -->
+                <div id="liaison-full" class="tool-card">
+                    <div class="tool-info">
+                        <h3>📚 高级连读</h3>
+                        <p>100+连读实例，多词连读 + 特殊音变（r音/爆破/弱读等）</p>
+                    </div>
+                    <a href="完整版连读规则速查表.html" class="tool-link" target="_blank">打开 →</a>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                💡 建议顺序：先用「能力诊断」测出短板，再使用对应的练习工具。<br>
+                点击顶部导航栏可快速定位，点击卡片按钮可打开具体工具。
+            </div>
+        </div>
+    </div>
+</body>
+</html>

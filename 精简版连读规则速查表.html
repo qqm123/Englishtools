@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>英语连读高频必备（精简版）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f5ec;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            color: #1e2f2c;
+        }
+        .container { max-width: 750px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            background: white;
+            border-radius: 32px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        h1 { font-size: 26px; color: #2c5e2e; }
+        .sub { color: #5e6e58; font-size: 14px; margin-top: 6px; }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            border: 1px solid #e2e9db;
+        }
+        .rule-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c5e2e;
+            border-left: 5px solid #8bb56a;
+            padding-left: 12px;
+            margin-bottom: 12px;
+        }
+        .example {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #fafcf8;
+            padding: 10px 12px;
+            border-radius: 24px;
+            margin: 10px 0;
+        }
+        .example-text { font-size: 18px; font-family: monospace; font-weight: 500; }
+        .sound-btn {
+            background: #eef2e6;
+            border: none;
+            border-radius: 30px;
+            padding: 5px 14px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .tip {
+            background: #fef6e0;
+            border-radius: 20px;
+            padding: 8px 12px;
+            font-size: 13px;
+            margin-top: 8px;
+            color: #a56c1f;
+        }
+        .upgrade {
+            background: #eef4e8;
+            border-radius: 28px;
+            padding: 14px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        footer { text-align: center; font-size: 12px; color: #7e8e6c; margin-top: 20px; }
+        @media print { .sound-btn { display: none; } .upgrade { display: none; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🎧 英语连读高频必备</h1>
+        <div class="sub">8条核心规则 · 25个常用例子 | 每天5分钟听力突破</div>
+    </div>
+
+    <!-- 1. 辅元连读 -->
+    <div class="card">
+        <div class="rule-title">① 辅音 + 元音 连起来</div>
+        <div class="example"><span class="example-text">Not at all → No-ta-tall</span><button class="sound-btn" onclick="speak('Not at all')">慢速</button><button class="sound-btn" onclick="speak('Notatall',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">An apple → A-napple</span><button class="sound-btn" onclick="speak('An apple')">慢速</button><button class="sound-btn" onclick="speak('Anapple',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">Get it → Ge-tit</span><button class="sound-btn" onclick="speak('Get it')">慢速</button><button class="sound-btn" onclick="speak('Getit',1.0)">连读</button></div>
+        <div class="tip">👉 前一个词结尾辅音滑到下一个词的开头元音上。</div>
+    </div>
+
+    <!-- 2. /t/ /d/ 弱化消失 -->
+    <div class="card">
+        <div class="rule-title">② /t/ 和 /d/ 弱化或消失</div>
+        <div class="example"><span class="example-text">I don't know → I dunno</span><button class="sound-btn" onclick="speak('I don\'t know')">慢速</button><button class="sound-btn" onclick="speak('I dunno',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">want to → wanna</span><button class="sound-btn" onclick="speak('want to')">慢速</button><button class="sound-btn" onclick="speak('wanna',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">going to → gonna</span><button class="sound-btn" onclick="speak('going to')">慢速</button><button class="sound-btn" onclick="speak('gonna',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">got to → gotta</span><button class="sound-btn" onclick="speak('got to')">慢速</button><button class="sound-btn" onclick="speak('gotta',1.0)">连读</button></div>
+        <div class="tip">👉 wanna, gonna, gotta, dunno 是听力高频词。</div>
+    </div>
+
+    <!-- 3. r音连读 -->
+    <div class="card">
+        <div class="rule-title">③ R音连读（美语必备）</div>
+        <div class="example"><span class="example-text">far away → fa-raway</span><button class="sound-btn" onclick="speak('far away')">慢速</button><button class="sound-btn" onclick="speak('far away',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">for us → fo-rus</span><button class="sound-btn" onclick="speak('for us')">慢速</button><button class="sound-btn" onclick="speak('for us',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">here it is → he-re-tis</span><button class="sound-btn" onclick="speak('here it is')">慢速</button><button class="sound-btn" onclick="speak('here it is',1.0)">连读</button></div>
+        <div class="tip">👉 单词以 r/er 结尾，后接元音时，r要发音连读。</div>
+    </div>
+
+    <!-- 4. 不完全爆破 -->
+    <div class="card">
+        <div class="rule-title">④ 不完全爆破（停顿不发音）</div>
+        <div class="example"><span class="example-text">sit down → si(t) down</span><button class="sound-btn" onclick="speak('sit down')">慢速</button><button class="sound-btn" onclick="speak('sit down',1.0)">常速</button></div>
+        <div class="example"><span class="example-text">good bye → goo(d) bye</span><button class="sound-btn" onclick="speak('good bye')">慢速</button><button class="sound-btn" onclick="speak('good bye',1.0)">常速</button></div>
+        <div class="example"><span class="example-text">black board → bla(ck) board</span><button class="sound-btn" onclick="speak('black board')">慢速</button><button class="sound-btn" onclick="speak('black board',1.0)">常速</button></div>
+        <div class="tip">👉 /p/, /b/, /t/, /d/, /k/, /g/ 在词尾时只做口型不爆破。</div>
+    </div>
+
+    <!-- 5. 双元音滑音 -->
+    <div class="card">
+        <div class="rule-title">⑤ 双元音顺滑衔接</div>
+        <div class="example"><span class="example-text">go out → go-wout</span><button class="sound-btn" onclick="speak('go out')">慢速</button><button class="sound-btn" onclick="speak('go out',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">stay up → stay-wup</span><button class="sound-btn" onclick="speak('stay up')">慢速</button><button class="sound-btn" onclick="speak('stay up',1.0)">连读</button></div>
+        <div class="example"><span class="example-text">I am → I-yam</span><button class="sound-btn" onclick="speak('I am')">慢速</button><button class="sound-btn" onclick="speak('I am',1.0)">连读</button></div>
+        <div class="tip">👉 前元音结尾加 /j/，后元音结尾加 /w/，过渡更顺滑。</div>
+    </div>
+
+    <!-- 6. 常见缩读 -->
+    <div class="card">
+        <div class="rule-title">⑥ 超实用小词缩读</div>
+        <div class="example"><span class="example-text">give me → gimme</span><button class="sound-btn" onclick="speak('gimme',1.0)">听</button></div>
+        <div class="example"><span class="example-text">let me → lemme</span><button class="sound-btn" onclick="speak('lemme',1.0)">听</button></div>
+        <div class="example"><span class="example-text">kind of → kinda</span><button class="sound-btn" onclick="speak('kinda',1.0)">听</button></div>
+        <div class="example"><span class="example-text">out of → outta</span><button class="sound-btn" onclick="speak('outta',1.0)">听</button></div>
+        <div class="tip">👉 听力中遇到不要奇怪，多听就熟悉了。</div>
+    </div>
+
+    <!-- 7. 否定后缀缩读 -->
+    <div class="card">
+        <div class="rule-title">⑦ 否定后缀快速缩读</div>
+        <div class="example"><span class="example-text">isn't → iznt</span><button class="sound-btn" onclick="speak('isn\'t')">慢速</button><button class="sound-btn" onclick="speak('isn\'t',1.0)">常速</button></div>
+        <div class="example"><span class="example-text">wasn't → waznt</span><button class="sound-btn" onclick="speak('wasn\'t')">慢速</button><button class="sound-btn" onclick="speak('wasn\'t',1.0)">常速</button></div>
+        <div class="example"><span class="example-text">hasn't → haznt</span><button class="sound-btn" onclick="speak('hasn\'t')">慢速</button><button class="sound-btn" onclick="speak('hasn\'t',1.0)">常速</button></div>
+        <div class="tip">👉 aren't, weren't 类似，/t/ 不发音，/n/ 直接连。</div>
+    </div>
+
+    <!-- 8. 虚词极速弱读 -->
+    <div class="card">
+        <div class="rule-title">⑧ 虚词极速弱读</div>
+        <div class="example"><span class="example-text">we → wi</span><button class="sound-btn" onclick="speak('we')">慢速</button><button class="sound-btn" onclick="speak('we',1.0)">常速</button></div>
+        <div class="example"><span class="example-text">he → hi</span><button class="sound-btn" onclick="speak('he')">慢速</button><button class="sound-btn" onclick="speak('he',1.0)">常速</button></div>
+        <div class="example"><span class="example-text">them → ðəm</span><button class="sound-btn" onclick="speak('them')">慢速</button><button class="sound-btn" onclick="speak('them',1.0)">常速</button></div>
+        <div class="tip">👉 这些词在句子中通常读得非常轻，几乎听不到元音。</div>
+    </div>
+
+    <div class="upgrade">
+        ⭐ 想获得完整版（80+连读实例 + 多词连读 + 高级音变）？<br>
+        👉 私信我发送 <strong>“连读进阶”</strong> 获取完整资料包。
+    </div>
+    <footer>每天选2-3条规则，先听慢速再听常速，坚持一周听力明显提升。</footer>
+</div>
+
+<script>
+    function speak(phrase, rate = 0.85) {
+        if (!window.speechSynthesis) return;
+        const u = new SpeechSynthesisUtterance(phrase);
+        u.lang = 'en-US';
+        u.rate = rate;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>

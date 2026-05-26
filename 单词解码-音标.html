@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>英语音标卡 | 48个音标 + 发音</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f0f4ec;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 20px;
+            color: #1e2f2c;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 28px;
+            color: #2c5e2e;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .sub {
+            text-align: center;
+            color: #5e6e58;
+            margin-bottom: 25px;
+        }
+        .phoneme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #dce6d2;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .symbol {
+            font-size: 36px;
+            font-weight: bold;
+            font-family: monospace;
+            color: #2c5e2e;
+            display: inline-block;
+            margin-right: 12px;
+        }
+        .example {
+            font-size: 18px;
+            font-weight: 500;
+            margin: 8px 0;
+            color: #4a6741;
+        }
+        .sound-btn {
+            background: #eef2e6;
+            border: none;
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sound-btn:hover {
+            background: #d4e0ca;
+        }
+        .type {
+            display: inline-block;
+            background: #fdf4e0;
+            font-size: 11px;
+            border-radius: 20px;
+            padding: 2px 10px;
+            margin-bottom: 10px;
+            color: #a56c1f;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+            .sound-btn { display: none; }
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #7e8e6c;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔊 英语音标卡</h1>
+    <div class="sub">点击🔊按钮听发音 | 共48个音标（元音+辅音）</div>
+    <div class="phoneme-grid" id="phonemeGrid"></div>
+    <footer>📌 每日学2-3个音标，配合CVC例词练习，逐步掌握。</footer>
+</div>
+
+<script>
+    // 音标数据集（包含分类、符号、例词）
+    const phonemes = [
+        // 短元音
+        { symbol: "/ɪ/", example: "sit", type: "短元音", word: "sit" },
+        { symbol: "/e/", example: "bed", type: "短元音", word: "bed" },
+        { symbol: "/æ/", example: "cat", type: "短元音", word: "cat" },
+        { symbol: "/ʌ/", example: "cup", type: "短元音", word: "cup" },
+        { symbol: "/ɒ/", example: "hot", type: "短元音", word: "hot" },
+        { symbol: "/ʊ/", example: "book", type: "短元音", word: "book" },
+        { symbol: "/ə/", example: "about", type: "短元音", word: "about" },
+        // 长元音
+        { symbol: "/iː/", example: "see", type: "长元音", word: "see" },
+        { symbol: "/ɑː/", example: "car", type: "长元音", word: "car" },
+        { symbol: "/ɔː/", example: "law", type: "长元音", word: "law" },
+        { symbol: "/uː/", example: "too", type: "长元音", word: "too" },
+        { symbol: "/ɜː/", example: "bird", type: "长元音", word: "bird" },
+        // 双元音
+        { symbol: "/eɪ/", example: "day", type: "双元音", word: "day" },
+        { symbol: "/aɪ/", example: "my", type: "双元音", word: "my" },
+        { symbol: "/ɔɪ/", example: "boy", type: "双元音", word: "boy" },
+        { symbol: "/aʊ/", example: "now", type: "双元音", word: "now" },
+        { symbol: "/əʊ/", example: "go", type: "双元音", word: "go" },
+        { symbol: "/ɪə/", example: "ear", type: "双元音", word: "ear" },
+        { symbol: "/eə/", example: "air", type: "双元音", word: "air" },
+        { symbol: "/ʊə/", example: "tour", type: "双元音", word: "tour" },
+        // 辅音
+        { symbol: "/p/", example: "pen", type: "辅音", word: "pen" },
+        { symbol: "/b/", example: "bat", type: "辅音", word: "bat" },
+        { symbol: "/t/", example: "top", type: "辅音", word: "top" },
+        { symbol: "/d/", example: "dog", type: "辅音", word: "dog" },
+        { symbol: "/k/", example: "cat", type: "辅音", word: "cat" },
+        { symbol: "/g/", example: "go", type: "辅音", word: "go" },
+        { symbol: "/f/", example: "fish", type: "辅音", word: "fish" },
+        { symbol: "/v/", example: "van", type: "辅音", word: "van" },
+        { symbol: "/θ/", example: "thin", type: "辅音", word: "thin" },
+        { symbol: "/ð/", example: "this", type: "辅音", word: "this" },
+        { symbol: "/s/", example: "see", type: "辅音", word: "see" },
+        { symbol: "/z/", example: "zoo", type: "辅音", word: "zoo" },
+        { symbol: "/ʃ/", example: "she", type: "辅音", word: "she" },
+        { symbol: "/ʒ/", example: "vision", type: "辅音", word: "vision" },
+        { symbol: "/h/", example: "hat", type: "辅音", word: "hat" },
+        { symbol: "/m/", example: "man", type: "辅音", word: "man" },
+        { symbol: "/n/", example: "no", type: "辅音", word: "no" },
+        { symbol: "/ŋ/", example: "sing", type: "辅音", word: "sing" },
+        { symbol: "/l/", example: "leg", type: "辅音", word: "leg" },
+        { symbol: "/r/", example: "red", type: "辅音", word: "red" },
+        { symbol: "/j/", example: "yes", type: "辅音", word: "yes" },
+        { symbol: "/w/", example: "we", type: "辅音", word: "we" },
+        { symbol: "/tʃ/", example: "chat", type: "辅音", word: "chat" },
+        { symbol: "/dʒ/", example: "job", type: "辅音", word: "job" },
+        { symbol: "/tr/", example: "tree", type: "辅音", word: "tree" },
+        { symbol: "/dr/", example: "drive", type: "辅音", word: "drive" },
+        { symbol: "/ts/", example: "cats", type: "辅音", word: "cats" },
+        { symbol: "/dz/", example: "roads", type: "辅音", word: "roads" }
+    ];
+
+    function speakWord(word) {
+        if (!window.speechSynthesis) {
+            alert("浏览器不支持语音播放");
+            return;
+        }
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+    }
+
+    const container = document.getElementById('phonemeGrid');
+    phonemes.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <div class="type">${p.type}</div>
+            <div><span class="symbol">${p.symbol}</span></div>
+            <div class="example">${p.example}</div>
+            <button class="sound-btn" onclick="speakWord('${p.word}')">🔊 发音</button>
+        `;
+        container.appendChild(card);
+    });
+</script>
+</body>
+</html>

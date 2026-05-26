@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>英语自学力诊断工具 | 5项核心能力快速筛查</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f2f5f0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px 12px 50px 12px;
+            color: #1e2f2c;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .hero {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 36px;
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            text-align: center;
+            border: 1px solid #e2e9db;
+        }
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2c5e2e;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+        }
+        .sub {
+            font-size: 14px;
+            color: #5e6e58;
+            background: #eef2ea;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 40px;
+            margin-top: 10px;
+        }
+        .tagline {
+            margin-top: 14px;
+            background: #fef5e0;
+            padding: 8px 12px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #a56c1f;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 20px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e1e8da;
+        }
+        .card-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed #dce6d2;
+            padding-bottom: 10px;
+        }
+        .ability-name {
+            font-size: 20px;
+            font-weight: 700;
+            background: #eef2e6;
+            padding: 4px 14px;
+            border-radius: 40px;
+            color: #2c5e2e;
+        }
+        .game-tag {
+            font-size: 13px;
+            background: #f5f3ea;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #8a7a4b;
+        }
+        .desc {
+            font-size: 14px;
+            color: #4e5e49;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+        .test-area {
+            background: #fafcf8;
+            border-radius: 24px;
+            padding: 16px;
+            margin: 12px 0 12px 0;
+            border: 1px solid #e2e9db;
+        }
+        .word-card {
+            background: #fff;
+            border: 2px solid #cbdcc0;
+            border-radius: 28px;
+            padding: 12px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 26px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            margin: 6px 8px 6px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .speaker-btn {
+            background: #eef2e6;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+        }
+        .speaker-btn:hover {
+            background: #d4e0ca;
+        }
+        button.option-btn {
+            background: #f0f4eb;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 8px 8px 0 0;
+            color: #2a4329;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        button.option-btn.selected {
+            background: #2c5e2e;
+            color: white;
+            box-shadow: 0 2px 6px rgba(44,94,46,0.2);
+        }
+        .status {
+            font-size: 13px;
+            margin-top: 12px;
+            color: #6f7e68;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge-pass {
+            background: #d9e6c3;
+            color: #2c6e2a;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .badge-fail {
+            background: #ffe6cf;
+            color: #bc6f2c;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        hr {
+            margin: 18px 0;
+            border: 0;
+            height: 1px;
+            background: #e3e9dd;
+        }
+        .result-box {
+            background: #fefaf0;
+            border-radius: 32px;
+            padding: 24px 20px;
+            text-align: center;
+            border-left: 6px solid #8bb56a;
+        }
+        .shortcut {
+            background: #eef4e8;
+            border-radius: 28px;
+            padding: 18px;
+            font-size: 14px;
+            margin-top: 16px;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #93a18b;
+            margin-top: 24px;
+        }
+        button.simple-btn {
+            background: white;
+            border: 1px solid #cbdcc0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .listen-example {
+            margin-bottom: 16px;
+            padding: 10px;
+            background: #fef9e6;
+            border-radius: 20px;
+        }
+        .inline-sound {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: 12px;
+            background: #fef9e0;
+            padding: 4px 10px;
+            border-radius: 40px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📘 英语自学力诊断</h1>
+        <div class="sub">5项核心能力 · 游戏化测试</div>
+        <div class="tagline">🔍 先找卡点，再精准练｜不盲目刷题</div>
+        <div style="font-size:12px; margin-top:10px;">🎧 点击🔊按钮可播放标准发音，家长无需自己读</div>
+    </div>
+    <div id="diagnosticApp"></div>
+</div>
+
+<script>
+    // 发音工具函数
+    function speakText(text, rate = 0.9) {
+        if (!window.speechSynthesis) {
+            alert("您的浏览器不支持语音播放，请升级或使用手机自带朗读功能。");
+            return;
+        }
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = rate;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+    }
+
+    window.playWord = (word) => speakText(word, 0.9);
+    window.playSentence = (sentence, rate = 0.9) => speakText(sentence, rate);
+    // 慢速和连读播放：慢速用原句，连读用连读文本
+    window.playSlow = (text) => speakText(text, 0.7);
+    window.playFast = (text) => speakText(text, 1.0);
+
+    // ----- 能力定义（语流听辨例子增加连读文本）-----
+    const abilities = [
+        { id: 1, name: "拼读能力", game: "🎧 解码小侦探", 
+          desc: "看到字母能否拼出声音？听到声音能否写出字母？",
+          testItems: [
+              { type: "decode", title: "📖 读出这些外星单词（20个）", words: [
+                  "fep", "zog", "blip", "crun", "stod", "glam", "frut", "bip", 
+                  "gim", "flut", "trep", "craz", "swob", "blund", "frin", "clab",
+                  "plim", "gron", "snig", "thred"
+              ], passCount: 12, userScore: 0, status: null },
+              { type: "encode", title: "✍️ 听写魔法咒语（复杂假词）", 
+                items: [
+                    { phoneme: "/sprɪnt/", exampleWord: "sprint" },
+                    { phoneme: "/flɒm/", exampleWord: "flom" },
+                    { phoneme: "/krʌndʒ/", exampleWord: "krundge" },
+                    { phoneme: "/blɪmp/", exampleWord: "blimp" }
+                ],
+                passCount: 2, userScore: 0, status: null }
+          ], overall: null },
+        { id: 2, name: "音素意识", game: "🔊 声音魔法师",
+          desc: "能听清单个音素，拆解&替换声音。",
+          testItems: [
+              { type: "qa", title: "🎤 听音拆解 & 替换（6道题）", questions: [
+                  { q: "单词 'bus' 可以拆成几个声音？", word: "bus", options: ["2个", "3个", "4个"], correct: "3个" },
+                  { q: "把 'hat' 的 /h/ 换成 /k/，变成什么？", word: "hat", options: ["hot", "cat", "bat"], correct: "cat" },
+                  { q: "单词 'fish' 的最后一个声音是什么？", word: "fish", options: ["/f/", "/ɪ/", "/ʃ/"], correct: "/ʃ/" },
+                  { q: "把 'map' 的 /m/ 换成 /t/，变成什么？", word: "map", options: ["tap", "nap", "cap"], correct: "tap" },
+                  { q: "单词 'spot' 的第一个声音是什么？", word: "spot", options: ["/s/", "/p/", "/sp/"], correct: "/s/" },
+                  { q: "把 'lamp' 的 /l/ 换成 /c/ (读/k/)，变成？", word: "lamp", options: ["camp", "damp", "ramp"], correct: "camp" }
+              ], passCount: 4, userScore: 0, userAnswers: [], status: null }
+          ], overall: null },
+        { id: 3, name: "语流听辨", game: "👂 耳朵小雷达",
+          desc: "能听出连读、弱读、吞音（真实语速）。",
+          testItems: [
+              { type: "listen", title: "连读对比（4个经典例子）", 
+                examples: [
+                    { phrase: "Not at all", slowText: "Not at all", fastText: "Notatall", explanation: "连成 no-ta-tall" },
+                    { phrase: "Let me try", slowText: "Let me try", fastText: "Lemme try", explanation: "Let me 连读成 lemi" },
+                    { phrase: "What do you want", slowText: "What do you want", fastText: "Waddya want", explanation: "What do you → wʌdʒə" },
+                    { phrase: "Give me", slowText: "Give me", fastText: "Gimme", explanation: "Give me 连读成 gimme" }
+                ],
+                userResults: [null, null, null, null],
+                passCondition: "至少能听出2个的连读差异/愿意跟读",
+                status: null }
+          ], overall: null },
+        { id: 4, name: "词块+句法", game: "🧩 句子建筑师",
+          desc: "理解固定搭配，能组织简单句子。",
+          testItems: [
+              { type: "chunk", title: "找词块好朋友", sentence: "I take care of my cat.", target: "take care of", userCorrect: false },
+              { type: "syntax", title: "句子排序", words: ["is", "The", "dog", "big"], correctOrder: ["The","dog","is","big"], userCorrect: false }
+          ], overall: null },
+        { id: 5, name: "表达意愿", game: "🎙️ 勇敢小话筒",
+          desc: "愿意开口用英语交流，一个词也超棒。",
+          testItems: [
+              { type: "speak", title: "简单问答", question: "Tell me one thing you like to eat.", 
+                passCondition: "愿意开口说出≥1个英文单词",
+                pass: false, userPass: null }
+          ], overall: null }
+    ];
+
+    const extraItems = {
+        visual: { name: "视觉词捕捉", game: "⚡ 闪电快手", done: false, pass: false },
+        tool: { name: "自学工具力", game: "📚 词典特种兵", done: false, pass: false }
+    };
+
+    let state = {
+        abilities: JSON.parse(JSON.stringify(abilities)),
+        extra: JSON.parse(JSON.stringify(extraItems))
+    };
+
+    function updateAbilityItem(abilityIdx, itemIdx, value) {
+        const item = state.abilities[abilityIdx].testItems[itemIdx];
+        if (item.type === 'decode') {
+            item.userScore = value;
+        } else if (item.type === 'encode') {
+            item.userScore = value;
+        } else if (item.type === 'qa') {
+            item.userScore = value;
+        } else if (item.type === 'chunk') {
+            item.userCorrect = value;
+        } else if (item.type === 'syntax') {
+            item.userCorrect = value;
+        } else if (item.type === 'speak') {
+            item.userPass = value;
+        }
+        renderApp();
+    }
+
+    window.updateListenExample = (abilityIdx, itemIdx, exampleIndex, pass) => {
+        const item = state.abilities[abilityIdx].testItems[itemIdx];
+        if (!item.userResults) item.userResults = [null, null, null, null];
+        item.userResults[exampleIndex] = pass;
+        const passCount = item.userResults.filter(r => r === true).length;
+        item.status = (passCount >= 2);
+        renderApp();
+    };
+
+    window.updateAbilityQa = (abilityIdx, itemIdx, qIdx, selected) => {
+        const item = state.abilities[abilityIdx].testItems[itemIdx];
+        if (!item.userAnswers) item.userAnswers = [];
+        item.userAnswers[qIdx] = selected;
+        let correctCount = 0;
+        for (let i=0; i<item.questions.length; i++) {
+            if (item.userAnswers[i] === item.questions[i].correct) correctCount++;
+        }
+        item.userScore = correctCount;
+        renderApp();
+    };
+    window.updateChunk = (abilityIdx, itemIdx, val) => {
+        state.abilities[abilityIdx].testItems[itemIdx].userCorrect = val;
+        renderApp();
+    };
+    window.updateSyntax = (abilityIdx, itemIdx, val) => {
+        state.abilities[abilityIdx].testItems[itemIdx].userCorrect = val;
+        renderApp();
+    };
+    window.updateSpeak = (abilityIdx, itemIdx, val) => {
+        state.abilities[abilityIdx].testItems[itemIdx].userPass = val;
+        renderApp();
+    };
+    window.setExtraPass = (type, pass) => {
+        if (type === 'visual') {
+            state.extra.visual.done = true;
+            state.extra.visual.pass = pass;
+        } else if (type === 'tool') {
+            state.extra.tool.done = true;
+            state.extra.tool.pass = pass;
+        }
+        renderApp();
+    };
+    window.resetAll = () => {
+        state = {
+            abilities: JSON.parse(JSON.stringify(abilities)),
+            extra: JSON.parse(JSON.stringify(extraItems))
+        };
+        renderApp();
+    };
+
+    function computeOverallStatus(ability) {
+        if (ability.id === 1) {
+            const decodeOk = ability.testItems[0].userScore >= ability.testItems[0].passCount;
+            const encodeOk = ability.testItems[1].userScore >= ability.testItems[1].passCount;
+            return (decodeOk && encodeOk);
+        } else if (ability.id === 2) {
+            return ability.testItems[0].userScore >= ability.testItems[0].passCount;
+        } else if (ability.id === 3) {
+            const listenItem = ability.testItems[0];
+            const passCount = (listenItem.userResults || []).filter(r => r === true).length;
+            return passCount >= 2;
+        } else if (ability.id === 4) {
+            return (ability.testItems[0].userCorrect === true && ability.testItems[1].userCorrect === true);
+        } else if (ability.id === 5) {
+            return ability.testItems[0].userPass === true;
+        }
+        return false;
+    }
+
+    function findFirstShortage() {
+        for (let i = 0; i < state.abilities.length; i++) {
+            if (!computeOverallStatus(state.abilities[i])) return state.abilities[i].id;
+        }
+        return null;
+    }
+
+    function renderResult() {
+        const firstShort = findFirstShortage();
+        const allPass = (firstShort === null);
+        if (allPass) {
+            return `<div class="result-box"><strong>✅ 太棒了！</strong> 五项核心能力均初步过关。建议继续保持日常输入，并关注选测项。<br>⭐ 后续可进行「视觉词」和「工具力」提升。</div>`;
+        } else {
+            const targetAbility = state.abilities.find(a => a.id === firstShort);
+            let practice = '';
+            if (firstShort === 1) practice = '🎲 每天5分钟“换字母游戏”：用假词卡（fep→bep→dep）换首字母，读/写交替。';
+            else if (firstShort === 2) practice = '🎲 每天3分钟“拍手数音素”：cat→/k/-/æ/-/t/ 拍3下，替换游戏。';
+            else if (firstShort === 3) practice = '🎲 每天3分钟跟读连读：选择上面例子慢速→连读对比，跟读模仿。';
+            else if (firstShort === 4) practice = '🎲 每天5分钟圈词块+句子拼图：圈固定搭配，打乱卡片复原句子。';
+            else if (firstShort === 5) practice = '🎲 每天2分钟每日一问：What do you want? 鼓励1个词回应，不纠错。';
+            return `
+            <div class="result-box">
+                <strong>🧩 当前主要短板：「${targetAbility.name}」</strong><br>
+                市面上的方法都在教“怎么学”，但没有人为你找“卡在哪”。<br>
+                你的卡点就在 <strong>${targetAbility.name}</strong>。<br>
+                <div style="background:#EFF5E7; border-radius:24px; padding:12px; margin:14px 0;">✨ ${practice}</div>
+                💡 前两周无论短板是什么，先坚持每天5分钟“换字母游戏”，拼读地基最重要。
+            </div>`;
+        }
+    }
+
+    function renderExtras() {
+        const visualPass = state.extra.visual.pass;
+        const toolPass = state.extra.tool.pass;
+        const visualDone = state.extra.visual.done;
+        const toolDone = state.extra.tool.done;
+        return `
+        <div class="card">
+            <div class="card-header"><span class="ability-name">⚡ 选测·闪电快手</span><span class="game-tag">高频词视觉识别</span></div>
+            <div class="desc">5个高频词 (the, and, for, you, said) 每个3秒内认出。</div>
+            <div>${!visualDone ? `<button class="option-btn" onclick="setExtraPass('visual', true)">✅ 通过 (4/5个3秒内)</button>
+            <button class="option-btn" onclick="setExtraPass('visual', false)">⚠️ 未通过 (反应慢)</button>` : (visualPass ? '<span class="badge-pass">✅ 视觉词达标</span>' : '<span class="badge-fail">⏳ 视觉词卡顿，建议闪卡练习</span>')}</div>
+            <hr>
+            <div class="card-header"><span class="ability-name">📘 选测·词典特种兵</span><span class="game-tag">自学工具力</span></div>
+            <div class="desc">遇到生词 "gigantic" 怎么办？能说出查字典/看音标/主动解决。</div>
+            <div>${!toolDone ? `<button class="option-btn" onclick="setExtraPass('tool', true)">🔍 能主动解决</button>
+            <button class="option-btn" onclick="setExtraPass('tool', false)">❌ 只等家长/老师</button>` : (toolPass ? '<span class="badge-pass">📖 工具力合格</span>' : '<span class="badge-fail">📌 需培养查字典/音标意识</span>')}</div>
+        </div>`;
+    }
+
+    function renderApp() {
+        const container = document.getElementById('diagnosticApp');
+        let html = '';
+        for (let idx = 0; idx < state.abilities.length; idx++) {
+            const ab = state.abilities[idx];
+            const overallPassed = computeOverallStatus(ab);
+            const statusHtml = overallPassed ? `<span class="badge-pass">✓ 本关通过</span>` : `<span class="badge-fail">⭕ 未达标/待完善</span>`;
+            html += `<div class="card"><div class="card-header"><span class="ability-name">${ab.name}</span><span class="game-tag">${ab.game}</span>${statusHtml}</div>
+            <div class="desc">${ab.desc}</div>`;
+            for (let i = 0; i < ab.testItems.length; i++) {
+                const item = ab.testItems[i];
+                if (item.type === 'decode') {
+                    html += `<div class="test-area"><div style="font-weight:600;">${item.title}</div><div>`;
+                    item.words.forEach(w => {
+                        html += `<div class="word-card">${w} <button class="speaker-btn" onclick="playWord('${w}')">🔊</button></div>`;
+                    });
+                    html += `</div><div class="status">✅ 正确读出数量：<select onchange="updateAbilityItem(${idx}, ${i}, parseInt(this.value))">`;
+                    for (let s=0; s<=item.words.length; s++) {
+                        html += `<option value="${s}" ${item.userScore === s ? 'selected' : ''}>${s}个</option>`;
+                    }
+                    html += `</select> (通过需≥${item.passCount}个)</div></div>`;
+                } else if (item.type === 'encode') {
+                    html += `<div class="test-area"><div style="font-weight:600;">${item.title}</div><div>🎧 听发音，写出你听到的单词（可参考建议拼写）<br>`;
+                    item.items.forEach(encItem => {
+                        html += `<div class="inline-sound">
+                                    <span>${encItem.phoneme}</span>
+                                    <button class="speaker-btn" onclick="playWord('${encItem.exampleWord}')">🔊 发音</button>
+                                    <span style="font-size:12px; color:#6f7e68;">(建议拼写: ${encItem.exampleWord})</span>
+                                </div>`;
+                    });
+                    html += `</div><div class="status">✔️ 写对数量：<select onchange="updateAbilityItem(${idx}, ${i}, parseInt(this.value))">`;
+                    for (let s=0; s<=item.items.length; s++) {
+                        html += `<option value="${s}" ${item.userScore === s ? 'selected' : ''}>${s}个</option>`;
+                    }
+                    html += `</select> (通过需≥${item.passCount}个)</div></div>`;
+                } else if (item.type === 'qa') {
+                    let qHtml = '';
+                    for (let qIdx=0; qIdx<item.questions.length; qIdx++) {
+                        const q = item.questions[qIdx];
+                        const selectedVal = item.userAnswers ? item.userAnswers[qIdx] : null;
+                        qHtml += `<div style="margin:10px 0;"><strong>📌 ${q.q}</strong> <button class="speaker-btn" onclick="playWord('${q.word}')">🔊</button><br>`;
+                        q.options.forEach(opt => {
+                            qHtml += `<button class="option-btn ${selectedVal === opt ? 'selected' : ''}" onclick="updateAbilityQa(${idx}, ${i}, ${qIdx}, '${opt}')">${opt}</button>`;
+                        });
+                        qHtml += `</div>`;
+                    }
+                    html += `<div class="test-area">${qHtml}<div class="status">通过需答对≥${item.passCount}题 (当前${item.userScore || 0}题)</div></div>`;
+                } else if (item.type === 'listen') {
+                    html += `<div class="test-area"><div style="font-weight:600;">${item.title}</div>`;
+                    item.examples.forEach((ex, exIdx) => {
+                        const userResult = item.userResults ? item.userResults[exIdx] : null;
+                        html += `<div class="listen-example">
+                                    <strong>${ex.phrase}</strong><br>
+                                    <span>🔊 慢速（清晰读法）: <button class="speaker-btn" onclick="playSlow('${ex.slowText}')">播放</button></span>&nbsp;&nbsp;
+                                    <span>🔊 连读（真实语流）: <button class="speaker-btn" onclick="playFast('${ex.fastText}')">播放</button></span><br>
+                                    <span style="font-size:12px;">✨ ${ex.explanation}</span><br>
+                                    <button class="option-btn ${userResult === true ? 'selected' : ''}" onclick="updateListenExample(${idx}, ${i}, ${exIdx}, true)">✅ 能听出区别/愿意跟读</button>
+                                    <button class="option-btn ${userResult === false ? 'selected' : ''}" onclick="updateListenExample(${idx}, ${i}, ${exIdx}, false)">❌ 听不出/不愿跟读</button>
+                                </div>`;
+                    });
+                    const passCount = (item.userResults || []).filter(r => r === true).length;
+                    html += `<div class="status">🎯 通过标准：至少2个例子听出连读/愿意跟读 (当前${passCount}个)</div></div>`;
+                } else if (item.type === 'chunk') {
+                    const isCorrect = item.userCorrect;
+                    html += `<div class="test-area"><div>📝 ${item.title}</div><div style="background:#faf8ef; padding:8px; border-radius:18px;">“${item.sentence}” <button class="speaker-btn" onclick="playSentence('${item.sentence}')">🔊</button></div><div>🤝 哪几个词是“好朋友”，一起表示照顾？</div>
+                    <div><button class="option-btn ${isCorrect===true ? 'selected' : ''}" onclick="updateChunk(${idx}, ${i}, true)">✅ 圈出 take care of</button>
+                    <button class="option-btn ${isCorrect===false ? 'selected' : ''}" onclick="updateChunk(${idx}, ${i}, false)">❌ 找错了/不知道</button></div></div>`;
+                } else if (item.type === 'syntax') {
+                    const isCorrect = item.userCorrect;
+                    html += `<div class="test-area"><div>🧩 句子排序</div><div>将词语排列成正确句子: ${item.words.join(', ')}</div>
+                    <div><button class="option-btn ${isCorrect===true ? 'selected' : ''}" onclick="updateSyntax(${idx}, ${i}, true)">✅ 正确 (The dog is big.)</button>
+                    <button class="option-btn ${isCorrect===false ? 'selected' : ''}" onclick="updateSyntax(${idx}, ${i}, false)">❌ 顺序错误</button></div></div>`;
+                } else if (item.type === 'speak') {
+                    const userPass = item.userPass;
+                    html += `<div class="test-area"><div>🗣️ ${item.title}</div><div>${item.question} <button class="speaker-btn" onclick="playSentence('${item.question}')">🔊</button></div>
+                    <div><button class="option-btn ${userPass===true ? 'selected' : ''}" onclick="updateSpeak(${idx}, ${i}, true)">✅ 愿意开口（哪怕一个词）</button>
+                    <button class="option-btn ${userPass===false ? 'selected' : ''}" onclick="updateSpeak(${idx}, ${i}, false)">❌ 沉默或只说中文</button></div></div>`;
+                }
+            }
+            if (ab.id === 1 && !computeOverallStatus(ab)) {
+                html += `<div style="background:#fdf4e0; border-radius:24px; padding:12px; margin-top:8px; color:#ac6e2b;">⚠️ 拼读关卡尚未通过，建议优先攻克「拼读能力」，再继续后续测试。先练好地基，效率更高。</div>`;
+            }
+            html += `</div>`;
+        }
+        html += renderExtras();
+        html += `<div style="margin-top:8px;">${renderResult()}</div>`;
+        html += `<div style="text-align:center; margin-top:20px;"><button class="simple-btn" onclick="resetAll()">🔄 重置全部测试</button></div>`;
+        html += `<footer>⚠️ 测评结果仅作参考，帮助定位卡点。诊断免费，针对性练习包可私信获取。</footer>`;
+        container.innerHTML = html;
+    }
+
+    renderApp();
+</script>
+</body>
+</html>
